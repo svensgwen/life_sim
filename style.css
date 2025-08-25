@@ -1,145 +1,181 @@
 * {
-  font-family: 'Chewy', cursive;
-  font-size: 18px;
+  margin:0;
+  padding:0;
+  color: white;
+  font-size: 16px;
+  box-sizing: border-box;
+}
+
+:root {
+  --main-color: #0078D4;
+  --hover-color: #005A9E;
+  --secondary-color: #282828;
+  --text-color: #FFFFFF;
+  --green: #6A9955;
+  --yellow: #FFFF60;
+  --grey: #606060;
+  --red: #FF6347;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #282828;
+}
+
+i {
+  font-style: normal;
+  margin-right: 10px;
+}
+
+a {
+  text-decoration: none;
+}
+
+a:visited {
+  color: inherit;
+}
+
+hr{
+  border: 1px solid #6A9955;
+  margin: 10px 0;
 }
 
 h1 {
-  border-bottom: 2px dotted black;
-  font-size: 16px;
-}
-
-#moneyshow {
-  color: green;
-  font-size: 24px;
-  
-}
-#dayshow {
-  color: blue;
-  text-decoration: underline;
-}
-
-#timeshow {
-  color: yellow;
-  background-color: black;
-}
-
-
-
-#character {
-  border: 2px solid black;
-  width: 250px;
-  float: left;
-  text-align: center;
-}
-
-#fridge {
-  border: 2px solid black;
-  width: 200px;
-  float: left;
-  text-align: center;
-}
-
-#shop {
-  border: 2px solid black;
-  width: 250px;
-  float: left;
-  text-align: center;
-}
-
-#work {
-  border: 2px solid black;
-  width: 250px;
-  float: left;
-  text-align: center;
-}
-
-#youtube {
-  border: 2px solid black;
-  width: 250px;
-  float: left;
-  text-align: center;
-}
-
-#achievementmenu {
-  border: 2px solid black;
-  width: 250px;
-  float: left;
-  text-align: center;
-}
-
-#garden {
-  border: 2px solid black;
-  width: 150px;
-  float: left;
-  text-align: center;
-}
-
-#gamble {
-  border: 2px solid black;
-  width: 150px;
-  float: left;
-  text-align: center;
-}
-
-#bank {
-  border: 2px solid black;
-  width: 175px;
-  float: left;
-  text-align: center;
-}
-
-#date {
-  border: 2px solid black;
-  width: 175px;
-  float: left;
-  text-align: center;
-}
-
-button {
-  border-radius: 10%;
-  background-color: white;
-  border: 2px solid black;
-  color: black;
-}
-
-button:hover {
-  border-radius: 10%;
-  background-color: black;
-  border: 3px solid gray;
-  color: white;
-  cursor: pointer;
+  font-size: 36px;
+  font-weight: bold;
+  text-transform: uppercase;
 }
 
 h2 {
-	font-size: 20px;
-	line-height: 14px;
-	text-transform: uppercase;
-	letter-spacing: 2px;
+	font-size: 32px;
 	font-weight: bold;
+	text-transform: uppercase;
 }
 
-#timeshow {
-  font-size: 48px;
+h3 {
+	font-size: 30px;
+	font-weight: bold;
+	text-transform: uppercase;
 }
 
-#dayshow{
-  font-size: 24px;
+h4 {
+  font-size: 26px;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+h5 {
+  font-size: 16px;
+  font-weight: bold;
+  text-transform: uppercase;
+  border-bottom: 2px solid grey;
+  padding: 5px 0;
+  margin-bottom: 10px;
+}
+
+h6 {
+  font-size: 16px;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+p {
+  font-size: 16px;
+  margin: 5px 0;
+}
+
+ul, ol{
+  margin: 10px 20px;
+  list-style-type: disc;
+}
+
+input {
+  width: 90px!important;
+  height: 30px;
+  margin: 5px;
+  padding: 2px 5px;
+  border: none;
+  background-color: var(--grey);
+}
+
+button, button:hover {
+  border-radius: 5px;
+  margin: 5px;
+  padding: 5px;
+  border: none;
+}
+
+button {
+  background-color: var(--grey);
+}
+
+button:hover {
+  color: white;
+  cursor: pointer;
+  background-color: black;
+}
+progress {
+  width: 200px;
+  border: none;
+  appearance: none;
+  background-color: #0078D4;
+  -webkit-appearance: none;
+}
+
+/* CUSTOM STYLES */
+/* Menu styles */
+#menu {
+  padding: 5px;
+  text-align: center;
+  margin-bottom: 5px;
+  background-color: #181818;
+}
+
+#menu a {
+  margin: 0 15px;
+  font-size: 20px;
+  color: white;
+}
+
+.progress-label {
+  display: inline-block;
+  width: 70px;
+  text-align: right;
+  margin-right: 10px;
+  line-height: 36px;
+}
+
+.moneyshow, .dayshow, .timeshow {
+  display: inline-block;
+  margin: 0 15px;
+  line-height: 20px;
+}
+
+.moneyshow {
+  color: var(--green);
+  font-size: 16px;
+}
+
+.dayshow {
+  font-size: 16px;
+}
+
+.timeshow {
+  color: var(--yellow);
+  font-size: 16px;
+  text-align: center;
+}
+
+#character, #fridge, #shop, #work, #youtube, #achievementmenu, #garden, #gamble, #bank, #date, #tutorial {
+  width: 700px;
+  float: left;
+  margin: 10px;
+  padding: 10px;
+  border: 2px solid #f2f2f2;
 }
 
 #howmuchfood{
   width: 50px;
-}
-
-div {
-  border-radius: 5%;
-}
-
-input {
-  border-radius: 10%;
-  border: 2px solid black;
-  background-color: white;
-  color: #0000ff;
-  width: 75px;
 }
 
 #channelnameinput {
@@ -148,12 +184,10 @@ input {
 
 #salary {
   color: red;
-  text-decoration: underline;
 }
 
 #stealchance {
   color: red;
-  text-decoration: underline;
 }
 
 #contents menu {
@@ -164,16 +198,16 @@ input {
     display: block;
 }
 
-#menu {
-  background-color: grey;
+.info {
+  color: #6A9955;
+  font-size: 12px;
 }
-#menu a {
-  margin-left: 15px;
-  font-size: 20px;
+.dflex {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
-a:visited {
-  color: blue;
-}
-a:last-child {
-  margin-right: 15px;
+.img {
+  width: 90px;
+  height: auto;
 }

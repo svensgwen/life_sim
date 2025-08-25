@@ -2,136 +2,155 @@
 <html lang="en" >
 <head>
   <meta charset="UTF-8">
-  <title>CodePen - life simulator</title>
+  <title>Life Simulator</title>
   <link rel="stylesheet" href="./style.css">
-
+  <link rel="stylesheet" href="./assets/fonts/icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="./assets/fonts/icons/fontawesome/fontawesome.css">
+  <link rel="stylesheet" href="/assets/vendors/sweetalert/sweetalert2.min.css">
 </head>
-<body>
-<!-- partial:index.partial.html -->
-<link href='https://fonts.googleapis.com/css?family=Chewy' rel='stylesheet' type='text/css'>
 <body onload="display(); bank(); achievements(); autotime();"></body>
 
 <div id="menu">
-  <a href="#fridge">Fridge</a>
-  <a href="#shop">Shop</a>
-  <a href="#work">Work</a>
-  <a href="#bank">Bank</a>
-  <a href="#youtube">Youtube</a>
-  <a href="#date">Social</a>
-  <a href="#garden">Garden</a>
-  <a href="#gamble">Gamble</a>
-  <a href="#achievementmenu">Achievements</a>
-  If some options are not working, they are either locked, or closed.
+  <p>MENU</p>
+  <a href="#fridge"><i class="fa fa-refrigerator"></i>Fridge</a>
+  <a href="#shop"><i class="fa fa-shopping-cart"></i>Shop</a>
+  <a href="#work"><i class="fa fa-briefcase"></i>Work</a>
+  <a href="#bank"><i class="fa fa-university"></i>Bank</a>
+  <a href="#youtube"><i class="fa-brands fa-youtube"></i>Youtube</a>
+  <a href="#date"><i class="fa fa-users"></i>Social</a>
+  <a href="#garden"><i class="fa fa-leaf"></i>Garden</a>
+  <a href="#gamble"><i class="fa fa-gavel"></i>Gamble</a>
+  <a href="#achievementmenu"><i class="fa fa-trophy"></i>Achievements</a>
+  <a href="#tutorial"><i class="fa fa-book"></i>Tutorial</a>
+  <p class="info">If some options are not working, they are either locked, or closed.</p>
 </div>
 
 <div id="character">
-  <h1>Character info</h1>
-  <progress id="healthbar" max="100"></progress>  Health<br>
-  <progress id="foodbar" max="100"></progress>  Food<br>
-  <progress id="energybar" max="100"></progress>  Energy<br><br>
-  <div id="moneyshow"></div><br>
-  <div id="dayshow"></div><br>
-  <h2>Game made by: <a href="https://www.youtube.com/channel/UC9Z_JC1u2sd2ZD-PPVj1xTA">killereks<a></h2>
-  <button onclick="tutorial();">Click me for tutorial</button>
-  <div id="timeshow"></div>
+  <h5>Character info</h5>
+  <div class="dflex">
+    <div class="progressbar">
+      <p class="progress-label">Health: </p><progress id="healthbar" max="100"></progress><br>
+      <p class="progress-label">Food: </p><progress id="foodbar" max="100"></progress><br>
+      <p class="progress-label">Energy: </p><progress id="energybar" max="100"></progress><br><br>
+    </div> 
+    <div><img  class="img" src="./assets/images/character.png" alt="Character"></div>
+  </div>
+
+  <div class="dflex">
+    <div id="moneyshow" class="moneyshow"></div>
+    <div id="dayshow" class="dayshow"></div>
+    <div id="timeshow" class="timeshow"></div>
+  </div>
+  <div id="moneyshow" class="moneyshow"></div><br>
+  <div id="dayshow" class="dayshow"></div><br>
+  <div id="timeshow" class="timeshow"></div>
 </div>
 
 <div id="contents">
+  <menu id="fridge">
+    <h5>Player actions</h5>
+    <button onclick="sleep();">Sleep</button><br>
+    <button onclick="idle();">Idle 1 hour</button><br>
+    <button onclick="walk();">Go on adventure</button><br>
+    <p>Adventure costs -25 food and -25 energy</p>
+    <hr>
+    <h5>Food actions</h5>
+    <button onclick="eat();">Eat</button>
+    <div id="foodshow"></div>
+    <button onclick="drink();">Drink Energy Drink</button>
+    <div id="edrinkshow"></div>
+  </menu>
   
-<menu id="achievementmenu">
-  <h1>Your progress</h1>
-  <h2>Top Youtube</h2>
-  <div id="king">KING OF YOUTUBE - 1 Trillion (12 zeros)</div>
-  <div id="one">DewPiePie - 100 million</div>
-  <div id="two">Msosh - 40 million</div>
-  <div id="three">GanossVaming - 25 million</div>
-  <div id="four">TheBineFro$ - 15 million</div>
-  <div id="five">Sky Does Shit - 10 million</div>
-  <div id="six">Oyler Takley - 8.5 million</div>
-  <div id="seven">JocketRump - 5 million</div>
-  <div id="eight">Ksrillex - 1 millon</div>
-  <div id="nine">SaptainCparklez - 500 000</div>
-  <div id="ten">Teeps - 1</div>
-  <p>Each of the beaten youtuber give you random perks!</p>
-  <p>Perk list:</p>
-    Money regen<br>
-    Health regen<br>
-    Food regen<br>
-    Energy regen<br>
-    Sub regen<br>
-    Boost regen<br>
-    Xp regen<br>
-</menu>
+  <menu id="shop">
+    <h5>Shop</h5>
+    <h6>Open times: 7-18</h6><br>
+    <input type="number" value="1" id="howmuchfood"></input>
+    <button onclick="buyfood();">Buy food</button>10$<br>
+    <button onclick="buyedrink();">Buy energy drink</button>15$
+    <hr>
+    <h5>Hospital</h5>
+    <button onclick="healten();">+10 health</button>50$<br>
+    <button onclick="healfifty();">+50 health</button>200$<br>
+  </menu>
 
-<menu id="fridge">
-  <h1>Player actions</h1>
-  <button onclick="sleep();">Sleep</button><br>
-  <button onclick="idle();">Idle 1 hour</button><br>
-  <button onclick="walk();">Go on adventure</button><br>
-  <p>Adventure costs -25 food and -25 energy</p>
-  
-  <h1>Food actions</h1>
-  <button onclick="eat();">Eat</button>
-  <div id="foodshow"></div>
-  <button onclick="drink();">Drink Energy Drink</button>
-  <div id="edrinkshow"></div>
-</menu>
+  <menu id="work">
+    <h5>Work</h5>
+    <p class="info">Open times: 7-20</p>
+    <div id="level"></div>
+    <button onclick="gotowork();" id="workbutton">Go to work!</button>
+    <p>-40 food, -40 energy</p>
+    <div id="salary"></div>
+    <button onclick="crime();" id="crimebutton">Try to commit crime!</button>
+    <p>-40 food, -40 energy</p>
+    <p>High chance of police detection, high reward</p>
+    <p>The more you get caught, the higher prison time</p>
+    <p>Is unlocked on day 8</p>
+    <div id="stealchance"></div>
+  </menu>
 
-<menu id="shop">
-  <h1>Shop</h1>
-  <h2>Open times: 7-18</h2><br>
-  <input type="number" value="1" id="howmuchfood"></input>
-  <button onclick="buyfood();">Buy food</button>10$<br>
-  <button onclick="buyedrink();">Buy energy drink</button>15$
-  <h1>Hospital</h1>
-  <button onclick="healten();">+10 health</button>50$<br>
-  <button onclick="healfifty();">+50 health</button>200$<br>
-</menu>
 
-<menu id="work">
-  <h1>Work</h1>
-  <h2>Open times: 7-20</h2><br>
-  <div id="level"></div>
-  <button onclick="gotowork();" id="workbutton">Go to work!</button>
-  <p>-40 food, -40 energy</p>
-  <div id="salary"></div>
-  <button onclick="crime();" id="crimebutton">Try to commit crime!</button>
-  <p>-40 food, -40 energy</p>
-  <p>High chance of police detection, high reward</p>
-  <p>The more you get caught, the higher prison time</p>
-  <p>Is unlocked on day 8</p>
-  <div id="stealchance"></div>
-</menu>
-  
-<menu id="bank">
-  <h1>Bank</h1><br>
-  <h2>Open: All the time</h2>
-  <h2>Interest rate: 2.5% / 7.5 sec</h2><br>
-  <input type="number" id="deposit"></input><button onclick="deposit();">Deposit</button><br>
-<input type="number" id="withdraw" min="0"></input><button onclick="withdraw();">Withdraw</button><br>
-<div id="bankinfo"></div>
-</menu>
+  <menu id="bank">
+    <h5>Bank</h5>
+    <h6>Interest rate: 2.5% / 7.5 sec</h6>
+    <input type="number" id="deposit"></input><button onclick="deposit();">Deposit</button><br>
+    <input type="number" id="withdraw" min="0"></input><button onclick="withdraw();">Withdraw</button><br>
+    <div id="bankinfo"></div>
+  </menu>
+
+  <menu id="achievementmenu">
+    <h5>Your progress</h5>
+    <h6>Top Youtube</h6>
+    <ol>
+      <li><div id="king">KING OF YOUTUBE - 1 Trillion (12 zeros)</div></li>
+      <li><div id="one">DewPiePie - 100 million</div></li>
+      <li><div id="two">Msosh - 40 million</div></li>
+      <li><div id="three">GanossVaming - 25 million</div></li>
+      <li><div id="four">TheBineFro$ - 15 million</div></li>
+      <li><div id="five">Sky Does Shit - 10 million</div></li>
+      <li><div id="six">Oyler Takley - 8.5 million</div></li>
+      <li><div id="seven">JocketRump - 5 million</div></li>
+      <li><div id="eight">Ksrillex - 1 million</div></li>
+      <li><div id="nine">SaptainCparklez - 500 000</div></li>
+      <li><div id="ten">Teeps - 1</div></li>
+    </ol>
+
+    <p>Each of the beaten youtuber give you random perks!</p>
+    <p>Perk list:</p>
+    <ul>
+      <li>Money regen</li>
+      <li>Health regen</li>
+      <li>Food regen</li>
+      <li>Energy regen</li>
+      <li>Sub regen</li>
+      <li>Boost regen</li>
+      <li>Xp regen</li>
+    </ul>
+
+  </menu>
 
 <menu id="youtube">
-  <h1>Youtube</h1>
+  <h5>Youtube</h5>
   <input type="text" value="Insert channel name here" id="channelnameinput" maxlength="21"></input>
-<button onclick="recordvideo();">Record video</button>
-<p>-20 energy -20 food</p>
+  <button onclick="recordvideo();">Record video</button>
+  <p>-20 energy -20 food</p>
   <div id="channelname"></div>
   <div id="subshow"></div>
   <div id="viewshow"></div>
-<div id="totalviews"></div>
-<h1>Upgrade</h1>
-<div id="boostshow"></div>
-<button onclick="upgradeboost();">Learn to edit</button>50$<br>
-<button onclick="upgradeboost2();">Editing teacher</button>100$<br>
-<button onclick="upgradeboost3();">Professional Editor</button>250$<br>
-<button onclick="upgradeboost4();">Editing college</button>500$<br>
-<p>You get money for making videos,<br> You get money for each view you get. But in the beginning its not much, good luck PS YOU CAN NAME YOUR CHANNEL!</p>
+  <div id="totalviews"></div>
+  
+  <hr>
+  
+  <h5>Upgrade</h5>
+  <div id="boostshow"></div>
+  <button onclick="upgradeboost();">Learn to edit</button>50$<br>
+  <button onclick="upgradeboost2();">Editing teacher</button>100$<br>
+  <button onclick="upgradeboost3();">Professional Editor</button>250$<br>
+  <button onclick="upgradeboost4();">Editing college</button>500$<br>
+  <p>You get money for making videos,<br> You get money for each view you get. But in the beginning its not much, good luck PS YOU CAN NAME YOUR CHANNEL!</p>
 </menu>
 
 <menu id="date">
-  <h1>Date</h1>
+  <h5>Date</h5>
   <div id="showlikeness"></div>
   <div id="datelevel"></div><br>
   <button onclick="talk();">Talk<br>-5 energy -5 food</button><br>
@@ -160,9 +179,32 @@
 <input type="radio" name="roulette" id="black">Black</input><br>
 <div id="number"></div><br><br><br>
 </menu>
-</div>
-<!-- partial -->
-  <script  src="./script.js"></script>
 
+<menu id="tutorial">
+  <h5>Tutorial</h5>
+  <h6>Welcome to Life Simulator!</h6>
+  <ul>
+    <li>This is a game where you simulate life, you have to manage your food, energy and health.</li>
+    <li>You can do various activities to earn money, like working, making youtube videos or gambling.</li>
+    <li>You can spend your money on food, energy drinks, health and other things.</li>
+    <li>To fill Food you eat, to fill Energy you sleep. Every action costs energy and food.</li>
+    <li>Some shops are open only in some days, make sure you buy enough food to survive while shop is closed!</li>
+    <li>In criminal job you get x2 chance of stealing when its night time.</li>
+    <li>You can also invest in your youtube channel to gain more subscribers, views and money.</li>
+    <li>You can upgrade your skills by buying a lesson under youtube, especially for video editing.</li>
+    <li>You can also date and buy gifts for your partner.</li>
+    <li>You can also buy trees that will generate food for you automatically.</li>
+    <li>Your main objective is to become a popular youtuber with 1 trillion subscribers!</li>
+    <li>There are also some hidden actions!!</li>
+    <li>Remember to pay your taxes, they are every 7 days!</li>
+    <li>Try to find them all!</li>
+    <li>Good luck and have fun!</li>
+  </ul>
+</menu>
+
+</div>
+<script  src="./assets/js/jquery-3.7.1.min.js"></script>
+<script  src="./assets/vendors/sweetalert/sweetalert2.min.js"></script>
+<script  src="./script.js"></script>
 </body>
 </html>

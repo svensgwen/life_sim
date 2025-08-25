@@ -15,7 +15,6 @@ var tree = 0;
 var salary = 0;
 var taxes = 0;
 var timespaid = 0;
-var channelname = document.getElementById("channelnameinput").value;
 var subs = 0;
 var views = 0;
 var totalviews = 0;
@@ -40,17 +39,18 @@ var girlfriend = false;
 
 money = parseInt(money);
 betsize = parseInt(betsize);
+var channelname = document.getElementById("channelnameinput").value;
 
 function display() {
-  document.getElementById("moneyshow").innerHTML =
-    "Money: " + money.toFixed(2) + "$";
+  moneyshow = document.getElementById("moneyshow");
   healthbar = document.getElementById("healthbar");
   foodbar = document.getElementById("foodbar");
+  foodshow = document.getElementById("foodshow");
   energybar = document.getElementById("energybar");
-  document.getElementById("foodshow").innerHTML =
-    "Food: " + foodinfridge.toFixed(1);
-  document.getElementById("edrinkshow").innerHTML =
-    "Drinks: " + edrink.toFixed(0);
+  edrinkshow = document.getElementById("edrinkshow");
+  moneyshow.innerHTML = "Money: " + money.toFixed(2) + "$";
+  foodshow.innerHTML = "Food: " + foodinfridge.toFixed(1);
+  edrinkshow.innerHTML = "Drinks: " + edrink.toFixed(0);
   healthbar.value = health;
   foodbar.value = food;
   energybar.value = energy;
@@ -666,37 +666,6 @@ function upgradeboost4() {
     boost = boost + Math.floor(Math.random() * 400 + 160) / 1000;
     time = time + 168;
   }
-}
-
-function tutorial() {
-  alert("Make sure you have Prompt boxes enabled throughout the game!");
-  alert("Objective of this game is to become a popular youtuber!");
-  alert("To do that you need to get some subs (subscribers)");
-  alert(
-    "You do that by recording videos, the more subs you have the more views and money per view."
-  );
-  alert(
-    "You can also upgrade your editing skills. You do that by buying a lesson under youtube."
-  );
-  alert(
-    "Food and energy is important to do stuff. Health is most important. If you ran out of health you will lose the game!"
-  );
-  alert(
-    "To fill Food you eat, to fill energy you sleep. Every action costs energy and food."
-  );
-  alert(
-    "In criminal job you get x2 chance of stealing when its night time. Just watch the red text!"
-  );
-  alert(
-    "Some shops are open only in some days, make sure you buy enough food to survive while shop is closed!"
-  );
-  alert(
-    "TIPS: You should buy some food and work. The more you work the more you earn per job. Make sure you have lots of money before you start recording videos."
-  );
-  alert("There is also some hidden actions.");
-  alert("Time goes on even if you dont do actions!");
-  alert("PS Remember to pay your taxes, they are every 7 days!");
-  alert("GOOD LUCK!");
 }
 
 function achievements() {
